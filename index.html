@@ -100,7 +100,7 @@ body:not([data-m=live]) .badge i{animation:none}
 .conv header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .conv h2{font-size:12px;position:relative;z-index:1}
 .chip{position:relative;z-index:1;padding:3px 10px;font-size:10px;font-weight:800;color:var(--base);background:var(--gold);border-radius:99px}
-.flds{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .fld{position:relative;z-index:1;text-align:left;padding:9px 14px 10px;background:rgba(22,6,36,.74);border:1.5px solid rgba(240,185,11,.35);border-radius:18px 10px 18px 12px;transition:border-color .25s,box-shadow .25s}
 .fld+.fld{border-color:rgba(217,2,238,.4);border-radius:10px 18px 12px 18px}
 .fld small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
@@ -111,6 +111,15 @@ body:not([data-m=live]) .badge i{animation:none}
 @keyframes blink{50%{opacity:0}}
 .swap{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:900;color:var(--base);background:var(--gold);box-shadow:0 0 0 4px rgba(22,6,36,.6);pointer-events:none}
 .typing .swap{animation:spin .5s}
+#gf{grid-column:1/-1}.fld{padding:7px 10px 8px}#gf .val{font-size:26px}.fld:not(#gf) .val{font-size:18px}
+.stack{gap:9px}.bullion{min-height:104px}.conv{padding:10px 12px 12px}.conv header{margin-bottom:6px}.matrix{padding:10px 16px}
+.conv header{justify-content:center;margin-bottom:8px}
+.conv h2{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.34em;color:var(--gold);text-shadow:0 0 14px rgba(240,185,11,.4)}
+.conv h2::before,.conv h2::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,185,11,.75))}
+.conv h2::after{transform:scaleX(-1)}
+.fld:not(.on){background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.fld.on{background:rgba(255,255,255,.1)}
+.val{min-height:1.25em}
 @keyframes spin{to{rotate:180deg}}
 
 /* numpad */
@@ -122,10 +131,13 @@ body:not([data-m=live]) .badge i{animation:none}
 .pill{border:1px solid;border-radius:99px;padding:6px 16px;font-size:12px;font-weight:800}
 .clr{color:#fda4af;background:rgba(251,113,133,.16);border-color:rgba(251,113,133,.4)}
 .done{color:var(--base);background:var(--gold);border-color:var(--gold)}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:420px;margin:0 auto}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:420px;margin:0 auto}
 .k{height:46px;font-size:20px;font-weight:800;background:rgba(240,185,11,.1);border:1px solid rgba(240,185,11,.26);border-radius:20px 8px 20px 8px;transition:transform .1s,background .1s}
 .k:active{transform:scale(.93);background:rgba(240,185,11,.34)}
 .k.del{color:#fda4af}
+.k.nx{color:var(--gold);font-size:28px}.k.wide{grid-column:1/4}
+.k.ok{color:#1a1200;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent}
+.pill.bk{padding:5px 18px;font-size:16px;line-height:1.2;color:#fda4af;background:rgba(251,113,133,.16);border-color:rgba(251,113,133,.4)}
 
 /* drawer */
 #scrim{position:fixed;inset:0;z-index:40;background:rgba(10,2,18,.28);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -194,11 +206,13 @@ body:not([data-m=live]) .badge i{animation:none}
     </div></div></div>
 
     <section class="card conv" aria-label="Converter">
-      <header><h2>CONVERTER</h2><span class="chip">Gram ⇆ Vori</span></header>
+      <header><h2>CONVERTER</h2></header>
       <div class="flds">
-        <button class="fld on" id="gf" data-f="gram"><small>Gram (g)</small><span class="val" id="gv">0</span></button>
-        <button class="fld" id="vf" data-f="vori"><small>Vori (v)</small><span class="val" id="vv">0</span></button>
-        <span class="swap">⇆</span>
+        <button class="fld on" id="gf" data-f="g"><small>Gram (g)</small><span class="val" id="gv">0</span></button>
+        <button class="fld" id="f1" data-f="v"><small>Vori</small><span class="val" id="v1">0</span></button>
+        <button class="fld" id="f2" data-f="a"><small>Ana</small><span class="val" id="v2">0</span></button>
+        <button class="fld" id="f3" data-f="r"><small>Roti</small><span class="val" id="v3">0</span></button>
+        <button class="fld" id="f4" data-f="p"><small>Point</small><span class="val" id="v4">0.0</span></button>
       </div>
     </section>
 
@@ -212,7 +226,7 @@ body:not([data-m=live]) .badge i{animation:none}
 </main>
 
 <div id="pad" role="group" aria-label="Number pad">
-  <div class="padh"><span id="padT">Enter gram (g)</span><div><button class="pill clr" id="clr">Clear</button><button class="pill done" id="done">Done</button></div></div>
+  <div class="padh"><span id="padT">Enter gram (g)</span><div><button class="pill clr" id="clr">Clear</button><button class="pill bk" id="bk" aria-label="Delete">⌫</button></div></div>
   <div class="keys" id="keys"></div>
 </div>
 <div id="toast" role="status"></div>
@@ -247,28 +261,46 @@ function setMenu(o){ B.classList.toggle('menu-open',o); $('#menuBtn').setAttribu
 $('#menuBtn').onclick = () => { buzz(8); setMenu(!B.classList.contains('menu-open')); };
 $('#scrim').onclick = () => setMenu(false);
 
-/* converter state, saved between visits */
-const st = { gram:'', vori:'', on:'gram' };
-try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}'), { on:'gram' }); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ gram:st.gram, vori:st.vori })); } catch (e) {} };
+/* converter: gram on top, vori / ana / roti / point below. Edit either side and the other follows. */
+const PT = 0.01215, PV = 960;                    // grams per point, points per vori
+const st = { g:'', v:'', a:'', r:'', p:'', on:'g' };
+const MAP = { g:['#gf', '#gv'], v:['#f1', '#v1'], a:['#f2', '#v2'], r:['#f3', '#v3'], p:['#f4', '#v4'] };
+const TITLE = { g:'Enter gram (g)', v:'Enter vori', a:'Enter ana', r:'Enter roti', p:'Enter point' }, ZERO = { g:'0', v:'0', a:'0', r:'0', p:'0.0' };
+const ORDER = ['g', 'v', 'a', 'r', 'p'];
 const fmt = n => String(+n.toFixed(3));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ g:st.g, v:st.v, a:st.a, r:st.r, p:st.p })); } catch (e) {} };
+function fromGram(){
+  const g = parseFloat(st.g);
+  if (isNaN(g)) { st.v = st.a = st.r = st.p = ''; return; }
+  const pts = Math.round(g / PT * 10) / 10;       // whole-number maths avoids float rounding slips
+  const v = Math.floor(pts / PV); let r = pts - v * PV;
+  const a = Math.floor(r / 60); r -= a * 60;
+  const ro = Math.floor(r / 10);
+  st.v = String(v); st.a = String(a); st.r = String(ro); st.p = (r - ro * 10).toFixed(1);
+}
+function fromTrad(){
+  if (!st.v && !st.a && !st.r && !st.p) { st.g = ''; return; }
+  st.g = fmt((+st.v || 0) * DIV + (+st.a || 0) * 0.729 + (+st.r || 0) * 0.1215 + (+st.p || 0) * PT);
+}
+try {
+  const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (o.g !== undefined) Object.assign(st, o); else if (o.gram) st.g = o.gram;   // also reads the older saved format
+  if (st.g && !st.v && !st.a && !st.r && !st.p) fromGram();
+  st.on = 'g';
+} catch (e) {}
 
 function paint(){
-  $('#gv').textContent = st.gram || '0';
-  $('#vv').textContent = st.vori || '0';
-  $('#gf').classList.toggle('on', st.on === 'gram');
-  $('#vf').classList.toggle('on', st.on === 'vori');
-  $('#padT').textContent = st.on === 'gram' ? 'Enter gram (g)' : 'Enter vori (v)';
+  for (const k in MAP) { $(MAP[k][1]).textContent = st[k]; $(MAP[k][0]).classList.toggle('on', st.on === k); }
+  $('#padT').textContent = TITLE[st.on];
 }
-function sync(){
-  const a = st.on, o = a === 'gram' ? 'vori' : 'gram', n = parseFloat(st[a]);
-  st[o] = isNaN(n) ? '' : fmt(a === 'gram' ? n / DIV : n * DIV);
-  paint(); save();
-}
+function sync(){ if (st.on === 'g') fromGram(); else fromTrad(); paint(); save(); }
 function press(k){
   buzz(10);
+  if (k === 'done') return closePad();
+  if (k === 'next') { const i = ORDER.indexOf(st.on); return i < ORDER.length - 1 ? openPad(ORDER[i + 1]) : closePad(); }
   let v = st[st.on];
   if (k === 'del') v = v.slice(0, -1);
+  else if (k === '00') { if (v === '' || v === '0') v = '0'; else if (v.replace('.', '').length <= 7) v += '00'; }
   else {
     if (k === '.') { if (v.includes('.')) return; if (!v) v = '0'; }
     if (v.replace('.', '').length >= 9) return;
@@ -283,17 +315,22 @@ function openPad(f){
 }
 function closePad(){ B.classList.remove('typing'); $('.panel').style.paddingBottom = ''; }
 
-'123456789.0'.split('').concat('del').forEach(k => {
+/* keypad: digits on the left, dot / 00 / next field / done down the right side */
+[['1'], ['2'], ['3'], ['next', '\u203a', 'nx'], ['4'], ['5'], ['6'], ['00'], ['7'], ['8'], ['9'], ['.'], ['0', '0', 'wide'], ['done', '\u2713', 'ok']].forEach(([k, label, cls]) => {
   const b = document.createElement('button');
-  b.className = 'k' + (k === 'del' ? ' del' : '');
-  b.textContent = k === 'del' ? '⌫' : k;
-  b.setAttribute('aria-label', k === 'del' ? 'Delete' : k);
+  b.className = 'k' + (cls ? ' ' + cls : '');
+  b.textContent = label || k;
+  b.setAttribute('aria-label', k === 'next' ? 'Next field' : k === 'done' ? 'Done' : k);
   b.onclick = () => press(k);
   $('#keys').appendChild(b);
 });
 document.querySelectorAll('.fld').forEach(f => f.onclick = () => { buzz(8); openPad(f.dataset.f); });
-$('#clr').onclick = () => { buzz(14); st.gram = st.vori = ''; paint(); save(); };
-$('#done').onclick = () => { buzz(8); closePad(); };
+$('#clr').onclick = () => { buzz(14); st.g = st.v = st.a = st.r = st.p = ''; paint(); save(); };
+/* delete sits beside Clear; hold it to keep deleting */
+let holdT, holdI;
+const stopHold = () => { clearTimeout(holdT); clearInterval(holdI); };
+$('#bk').addEventListener('pointerdown', e => { e.preventDefault(); press('del'); holdT = setTimeout(() => { holdI = setInterval(() => press('del'), 70); }, 420); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('#bk').addEventListener(ev, stopHold));
 paint();
 
 /* live gold spot (USD per oz) from gold-api.com: free, no key. Needs your own site; Claude previews block it */
